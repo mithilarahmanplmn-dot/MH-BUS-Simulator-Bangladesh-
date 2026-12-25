@@ -1,0 +1,38 @@
+{
+  "game": "MH BUS Simulator",
+  "engine": "Godot 4",
+  "platform": "Android",
+  "map": "Rangpur Division",
+  "districts": [
+    "Rangpur",
+    "Dinajpur",
+    "Kurigram",
+    "Gaibandha",
+    "Lalmonirhat",
+    "Nilphamari",
+    "Panchagarh",
+    "Thakurgaon"
+  ],
+  "features": [
+    "Rangpur Division Map",
+    "Realistic 3D Bus",
+    "Driving Physics",
+    "Cockpit Camera",
+    "Passenger System",
+    "AI Traffic",
+    "Bus Terminal",
+    "Bus Routes",
+    "Day and Night",
+    "Weather System",
+    "Engine and RPM",
+    "Gearbox",
+    "Fuel System",
+    "Bus Customization",
+    "Bus Garage",
+    "Road and Bridge System",
+    "GPS Navigation",
+    "Sound System",
+    "Save and Load",
+    "Graphics Settings"
+  ]
+}
