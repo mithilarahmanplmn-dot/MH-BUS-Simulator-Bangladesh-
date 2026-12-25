@@ -23,10 +23,10 @@ const BRAKE_POWER := 18.0
 const FRICTION := 2.0
 
 func _ready() -> void:
-create_world()
-create_bus()
-create_camera()
-create_ui()
+    create_world()
+    create_bus()
+    create_camera()
+    create_ui()
 
 func make_material(color: Color) -> StandardMaterial3D:
 var material := StandardMaterial3D.new()
@@ -104,21 +104,21 @@ road.add_child(road_collision)
 
 # Road edge lines
 for x in [-6.4, 6.4]:
-create_box(self, Vector3(0.16, 0.025, 600), Vector3(x, 0.17, 0), Color(0.95, 0.92, 0.75))
+    create_box(self, Vector3(0.16, 0.025, 600), Vector3(x, 0.17, 0), Color(0.95, 0.92, 0.75))
 
-# Dashed center line
-for z in range(-290, 300, 12):
-create_box(self, Vector3(0.18, 0.03, 5), Vector3(0, 0.18, z), Color(1.0, 0.88, 0.45))
+    # Dashed center line
+    for z in range(-290, 300, 12):
+        create_box(self, Vector3(0.18, 0.03, 5), Vector3(0, 0.18, z), Color(1.0, 0.88, 0.45))
 
-# Roadside trees
-for z in range(-280, 300, 18):
-create_tree(Vector3(-11, 0, z))
-create_tree(Vector3(11, 0, z + 7))
+        # Roadside trees
+        for z in range(-280, 300, 18):
+            create_tree(Vector3(-11, 0, z))
+            create_tree(Vector3(11, 0, z + 7))
 
-# Roadside buildings
-for z in range(-250, 280, 65):
-create_building(Vector3(-20, 0, z), Color(0.78, 0.67, 0.48))
-create_building(Vector3(20, 0, z + 20), Color(0.70, 0.75, 0.80))
+            # Roadside buildings
+            for z in range(-250, 280, 65):
+                create_building(Vector3(-20, 0, z), Color(0.78, 0.67, 0.48))
+                create_building(Vector3(20, 0, z + 20), Color(0.70, 0.75, 0.80))
 
 func create_tree(pos: Vector3) -> void:
 var tree := Node3D.new()
@@ -153,42 +153,42 @@ create_box(building, Vector3(7, 6, 8), Vector3(0, 3, 0), color)
 create_box(building, Vector3(7.2, 0.3, 8.2), Vector3(0, 6.15, 0), Color(0.35, 0.25, 0.18))
 
 for x in [-2.0, 0.0, 2.0]:
-for y in [2.0, 4.0]:
-create_box(building, Vector3(0.9, 0.9, 0.08), Vector3(x, y, -4.05), Color(0.12, 0.25, 0.35))
+    for y in [2.0, 4.0]:
+        create_box(building, Vector3(0.9, 0.9, 0.08), Vector3(x, y, -4.05), Color(0.12, 0.25, 0.35))
 
 func create_bus() -> void:
-bus = CharacterBody3D.new()
-bus.position = Vector3(0, 0.2, 0)
-bus.floor_snap_length = 0.3
-add_child(bus)
+    bus = CharacterBody3D.new()
+    bus.position = Vector3(0, 0.2, 0)
+    bus.floor_snap_length = 0.3
+    add_child(bus)
 
-# Main body
-create_box(bus, Vector3(2.8, 3.3, 8.5), Vector3(0, 2.0, 0), Color(0.85, 0.07, 0.035))
+    # Main body
+    create_box(bus, Vector3(2.8, 3.3, 8.5), Vector3(0, 2.0, 0), Color(0.85, 0.07, 0.035))
 
-# Roof
-create_box(bus, Vector3(2.85, 0.18, 8.6), Vector3(0, 3.72, 0), Color(0.92, 0.92, 0.86))
+    # Roof
+    create_box(bus, Vector3(2.85, 0.18, 8.6), Vector3(0, 3.72, 0), Color(0.92, 0.92, 0.86))
 
-# Front windshield
-create_box(bus, Vector3(2.35, 1.05, 0.08), Vector3(0, 2.95, -4.3), Color(0.08, 0.22, 0.32))
+    # Front windshield
+    create_box(bus, Vector3(2.35, 1.05, 0.08), Vector3(0, 2.95, -4.3), Color(0.08, 0.22, 0.32))
 
-# Rear glass
-create_box(bus, Vector3(2.3, 0.9, 0.08), Vector3(0, 2.9, 4.3), Color(0.08, 0.20, 0.30))
+    # Rear glass
+    create_box(bus, Vector3(2.3, 0.9, 0.08), Vector3(0, 2.9, 4.3), Color(0.08, 0.20, 0.30))
 
-# Side windows
-for side in [-1.0, 1.0]:
-for z in [-2.8, -1.4, 0.0, 1.4, 2.8]:
-create_box(bus, Vector3(0.06, 0.85, 1.05), Vector3(side * 1.42, 2.85, z), Color(0.08, 0.24, 0.34))
+    # Side windows
+    for side in [-1.0, 1.0]:
+        for z in [-2.8, -1.4, 0.0, 1.4, 2.8]:
+            create_box(bus, Vector3(0.06, 0.85, 1.05), Vector3(side * 1.42, 2.85, z), Color(0.08, 0.24, 0.34))
 
-# Front bumper
-create_box(bus, Vector3(2.9, 0.35, 0.35), Vector3(0, 0.65, -4.4), Color(0.16, 0.16, 0.17))
+            # Front bumper
+            create_box(bus, Vector3(2.9, 0.35, 0.35), Vector3(0, 0.65, -4.4), Color(0.16, 0.16, 0.17))
 
-# Headlights
-for x in [-0.95, 0.95]:
-create_box(bus, Vector3(0.48, 0.32, 0.12), Vector3(x, 1.05, -4.47), Color(1.0, 0.91, 0.65))
+            # Headlights
+            for x in [-0.95, 0.95]:
+                create_box(bus, Vector3(0.48, 0.32, 0.12), Vector3(x, 1.05, -4.47), Color(1.0, 0.91, 0.65))
 
-# Wheels
-for x in [-1.5, 1.5]:
-for z in [-2.8, 2.8]:
+                # Wheels
+                for x in [-1.5, 1.5]:
+                    for z in [-2.8, 2.8]:
 var wheel := MeshInstance3D.new()
 var wheel_mesh := CylinderMesh.new()
 wheel_mesh.top_radius = 0.58
@@ -209,12 +209,12 @@ collision.position.y = 1.85
 bus.add_child(collision)
 
 func create_camera() -> void:
-camera = Camera3D.new()
-camera.current = true
-camera.fov = 75
-add_child(camera)
-camera.global_position = Vector3(0, 8, 15)
-camera.look_at(bus.global_position + Vector3(0, 1.5, 0))
+    camera = Camera3D.new()
+    camera.current = true
+    camera.fov = 75
+    add_child(camera)
+    camera.global_position = Vector3(0, 8, 15)
+    camera.look_at(bus.global_position + Vector3(0, 1.5, 0))
 
 func create_ui() -> void:
 var layer := CanvasLayer.new()
@@ -267,8 +267,8 @@ button.button_up.connect(_set_action.bind(action, false))
 control_buttons[action] = button
 
 func _layout_controls() -> void:
-if ui_root == null:
-return
+    if ui_root == null:
+        return
 
 var screen := get_viewport().get_visible_rect().size
 
@@ -285,24 +285,24 @@ control_buttons["reverse"].position = Vector2(screen.x - 130, screen.y - 75)
 control_buttons["camera"].position = Vector2(screen.x - 130, 20)
 
 func _set_action(action: String, pressed: bool) -> void:
-match action:
-"accelerate":
-throttle = 1.0 if pressed else 0.0
-"brake":
-braking = 1.0 if pressed else 0.0
-"left":
-steering = -1.0 if pressed else 0.0
-"right":
-steering = 1.0 if pressed else 0.0
-"reverse":
-reverse_mode = pressed
+    match action:
+        "accelerate":
+            throttle = 1.0 if pressed else 0.0
+            "brake":
+                braking = 1.0 if pressed else 0.0
+                "left":
+                    steering = -1.0 if pressed else 0.0
+                    "right":
+                        steering = 1.0 if pressed else 0.0
+                        "reverse":
+                            reverse_mode = pressed
 
 func _toggle_camera() -> void:
-cockpit_mode = not cockpit_mode
+    cockpit_mode = not cockpit_mode
 
 func _physics_process(delta: float) -> void:
-if bus == null:
-return
+    if bus == null:
+        return
 
 var keyboard_throttle := Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)
 var keyboard_brake := Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN)
@@ -314,23 +314,23 @@ var current_brake := maxf(braking, 1.0 if keyboard_brake else 0.0)
 
 var current_steering := steering
 if keyboard_left:
-current_steering = -1.0
-elif keyboard_right:
-current_steering = 1.0
+    current_steering = -1.0
+    elif keyboard_right:
+        current_steering = 1.0
 
 var reversing := reverse_mode or Input.is_key_pressed(KEY_R)
 var direction := -1.0 if reversing else 1.0
 
 if current_brake > 0.0:
-speed = move_toward(speed, 0.0, BRAKE_POWER * current_brake * delta)
-elif current_throttle > 0.0:
-speed += current_throttle * ACCELERATION * direction * delta
-else:
-speed = move_toward(speed, 0.0, FRICTION * delta)
+    speed = move_toward(speed, 0.0, BRAKE_POWER * current_brake * delta)
+    elif current_throttle > 0.0:
+        speed += current_throttle * ACCELERATION * direction * delta
+    else:
+        speed = move_toward(speed, 0.0, FRICTION * delta)
 
-speed = clampf(speed, -MAX_REVERSE, MAX_SPEED)
+        speed = clampf(speed, -MAX_REVERSE, MAX_SPEED)
 
-if absf(speed) > 0.5:
+        if absf(speed) > 0.5:
 var steering_factor := clampf(absf(speed) / 12.0, 0.0, 1.0)
 var turn_direction := 1.0 if speed >= 0.0 else -1.0
 bus.rotation.y -= current_steering * delta * steering_factor * turn_direction * 0.65
@@ -356,14 +356,14 @@ func update_camera(delta: float) -> void:
 var target_position: Vector3
 
 if cockpit_mode:
-target_position = bus.global_transform * Vector3(0, 2.85, -2.4)
-else:
-target_position = bus.global_position + Vector3(0, 7, 15).rotated(Vector3.UP, bus.rotation.y)
+    target_position = bus.global_transform * Vector3(0, 2.85, -2.4)
+    else:
+        target_position = bus.global_position + Vector3(0, 7, 15).rotated(Vector3.UP, bus.rotation.y)
 
 var smooth := clampf(delta * 4.0, 0.0, 1.0)
 camera.global_position = camera.global_position.lerp(target_position, smooth)
 
 if cockpit_mode:
-camera.look_at(bus.global_position + Vector3(0, 2.5, -12).rotated(Vector3.UP, bus.rotation.y))
-else:
-camera.look_at(bus.global_position + Vector3(0, 1.8, -2).rotated(Vector3.UP, bus.rotation.y))
+    camera.look_at(bus.global_position + Vector3(0, 2.5, -12).rotated(Vector3.UP, bus.rotation.y))
+    else:
+        camera.look_at(bus.global_position + Vector3(0, 1.8, -2).rotated(Vector3.UP, bus.rotation.y))
